@@ -12,7 +12,7 @@ provider "aws" {
       CreatedBy = "Harbormaster"
       Blueprint = "Spring Boot 3.5"
       DomainModel = "Banking Industry Domain Model"
-      CertificationId = "9db452c8-0bb3-4c53-841e-57bb70cc93e6"
+      CertificationId = "2a85de9b-c7bc-4960-ad8c-2231de97b40c"
     }
   }
 }
@@ -39,7 +39,7 @@ resource "local_file" "private_key_pem" {
 }
 
 resource "aws_key_pair" "generated" {
-  key_name   = "pjsk-sshtest-0.8644352266497507"
+  key_name   = "pjsk-sshtest-0.5746039575168742"
   public_key = tls_private_key.generated.public_key_openssh
 
   lifecycle {
@@ -67,8 +67,8 @@ resource "aws_subnet" "default" {
 # -------------------------------------------------------
 
 resource "aws_security_group" "web" {
-#  name        = "bankingbackend-security-group-from-terraform" #optional, when omitted, terraform creates a random name
-  description = "security group for application bankingbackend created from terraform"
+#  name        = "banking-backend-security-group-from-terraform" #optional, when omitted, terraform creates a random name
+  description = "security group for application banking-backend created from terraform"
   vpc_id      = aws_vpc.default.id
 
   # SSH access from anywhere
@@ -109,7 +109,7 @@ resource "aws_security_group" "web" {
 # -------------------------------------------------------
 
 resource "aws_security_group" "db" {
-  description = "security group for bankingbackend and mysql created from terraform"
+  description = "security group for banking-backend and mysql created from terraform"
   vpc_id      = aws_vpc.default.id
 
   # mysql access from anywhere
@@ -131,11 +131,11 @@ resource "aws_security_group" "db" {
 
 resource "aws_db_instance" "default" {
   depends_on             = [aws_security_group.db]
-#  identifier             = "bankingbackend-rds" # Terraform will create a unique id if not assigned
+#  identifier             = "banking-backend-rds" # Terraform will create a unique id if not assigned
   allocated_storage      = 20
   engine                 = "mysql"
   instance_class         = "db.t3.medium"
-  db_name                = "bankingbackend"
+  db_name                = "banking-backend"
   username               = "no_user_name"
   password               = "no_password"
   vpc_security_group_ids = [aws_security_group.db.id]
@@ -161,7 +161,7 @@ resource "aws_iam_role" "eks" {
 }
 
 resource "aws_eks_cluster" "this" {
-  name     = "eks_cluster_bankingbackend"
+  name     = "eks_cluster_banking-backend"
   role_arn = aws_iam_role.eks.arn
 
   vpc_config {
@@ -189,7 +189,7 @@ resource "aws_instance" "web" {
 
   instance_type = "t2.medium"
   
-  tags = { Name = "bankingbackend instance" } 
+  tags = { Name = "banking-backend instance" } 
 
   # -------------------------------------------------------
   # standard harbormaster community AMI with docker pre-installed
@@ -223,7 +223,7 @@ resource "aws_instance" "web" {
       "sudo apt-get -y update",
       "sudo docker login --username tylertravismya --password 69Cutlass",
       "sudo docker pull theharbormaster/banking-on-spring-boot-3-5:latest",
-      "sudo docker run -p 8000:8000 -p 8080:8080 -e DATABASE_URL=jdbc:mysql://${aws_db_instance.default.endpoint}/bankingbackend theharbormaster/banking-on-spring-boot-3-5:latest"
+      "sudo docker run -p 8000:8000 -p 8080:8080 -e DATABASE_URL=jdbc:mysql://${aws_db_instance.default.endpoint}/banking-backend theharbormaster/banking-on-spring-boot-3-5:latest"
     ]
   }
 }

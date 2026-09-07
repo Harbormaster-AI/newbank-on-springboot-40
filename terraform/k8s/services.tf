@@ -5,7 +5,7 @@ resource "kubernetes_service" "app-master" {
 
     spec {
         selector = {
-          app  = "bankingbackend"
+          app  = "banking-backend"
         }
         port {
             name        = "http"
