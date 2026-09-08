@@ -2,7 +2,7 @@ gitRepo:
   gitProvider: 
   path: /aws-deploy-test
   TestDBUrl: 
-  TestDBName: banking-backend_test_db
+  TestDBName: bankingbackend_test_db
   TestDBPassword: 
   TestDBDialect: org.hibernate.dialect.MySQL8Dialect 
   TestDBDriver: com.mysql.cj.jdbc.Driver

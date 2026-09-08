@@ -6,7 +6,7 @@ LABEL org.opencontainers.image.version="0.0.1"
 LABEL com.harbormaster.blueprint="Spring Boot 3.5"
 LABEL com.harbormaster.model="Banking Industry Domain Model"
 LABEL com.harbormaster.generated="2026-09-08"
-#LABEL com.harbormaster.certification="d9e7fba3-af42-476b-8135-3b56958694b8"
+#LABEL com.harbormaster.certification="41df5e36-9b1a-4026-9025-18e8abcb6568"
 
 RUN addgroup -S spring && adduser -S -G spring spring
 USER spring:spring

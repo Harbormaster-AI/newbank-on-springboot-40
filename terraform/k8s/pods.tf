@@ -7,14 +7,14 @@ resource "kubernetes_replication_controller" "app-master" {
         replicas = 1
 
         selector = {
-            app  = "banking-backend"
+            app  = "bankingbackend"
         }
 
         template {
 
             metadata {
                 labels = {
-                    app  = "banking-backend"
+                    app  = "bankingbackend"
                 }
             }
 
