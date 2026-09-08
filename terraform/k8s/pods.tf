@@ -14,7 +14,7 @@ resource "kubernetes_replication_controller" "app-master" {
 
             metadata {
                 labels = {
-                    app  = "bankingbackend"
+                    app  = "banking-backend"
                 }
             }
 

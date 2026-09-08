@@ -12,7 +12,7 @@ provider "aws" {
       CreatedBy = "Harbormaster"
       Blueprint = "Spring Boot 3.5"
       DomainModel = "Banking Industry Domain Model"
-      CertificationId = "c881cafa-f35b-49e8-bdec-33027a3dfdcd"
+      CertificationId = "d9e7fba3-af42-476b-8135-3b56958694b8"
     }
   }
 }
@@ -39,7 +39,7 @@ resource "local_file" "private_key_pem" {
 }
 
 resource "aws_key_pair" "generated" {
-  key_name   = "pjsk-sshtest-0.06581803588880597"
+  key_name   = "pjsk-sshtest-0.420062995018465"
   public_key = tls_private_key.generated.public_key_openssh
 
   lifecycle {
@@ -75,6 +75,14 @@ resource "aws_subnet" "secondary" {
 
 resource "aws_internet_gateway" "default" {
   vpc_id = aws_vpc.default.id
+}
+
+resource "aws_route_table" "public" {
+  vpc_id = aws_vpc.default.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.default.id
+  }
 }
 
 resource "aws_route_table_association" "default" {
